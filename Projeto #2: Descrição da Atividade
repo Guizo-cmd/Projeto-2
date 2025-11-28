@@ -1,0 +1,183 @@
+#include <iostream>
+#include <fstream>
+#include <cstring>
+
+#define MAX 3
+
+using namespace std;
+
+
+//CARTINHA DE POKEMON (ABREVIAÇÃO CP)
+
+struct Colecao {
+    char nome[50];
+    float dataLancamento;
+    float quantidadePokemons;
+};
+
+struct CP {
+    char nome[50];
+    char geracao[50];
+    char tipo[50];
+    float valor;
+};
+void preencherVetor(Colecao vet[]) {
+    strcpy(vet[0].nome, "Prismatic Evolutions");
+    strcpy(vet[0].nome, "28/03/2025");
+    vet[0].quantidadePokemons = 180;
+
+    strcpy(vet[1].nome, "Champion's Path");
+    strcpy(vet[1].nome, "25/09/2020");
+    vet[1].quantidadePokemons = 89;
+
+    strcpy(vet[2].nome, "Vivid Voltage");
+    strcpy(vet[2].nome, "23/11/2020");
+    vet[2].quantidadePokemons = 203;
+}
+
+void preencherVetor(CP vet[]) {
+    strcpy(vet[0].nome, "Mr.Mime");
+    strcpy(vet[0].geracao, "Primeira");
+    strcpy(vet[0].tipo, "Psíquico/Fada");
+    vet[0].valor = 1100.95;
+
+
+    strcpy(vet[1].nome, "Jynx");
+    strcpy(vet[1].geracao, "Primeira");
+    strcpy(vet[1].tipo, "Gelo/Psíquico");
+    vet[1].valor = 200;
+
+    strcpy(vet[2].nome, "Ditto");
+    strcpy(vet[2].geracao, "Primeira");
+    strcpy(vet[2].tipo, "Normal");
+    vet[2].valor = 1100.95;
+
+}
+
+void mostrarVetor(CP vet[], int n) {
+    for(int i=0; i<n; i++) {
+        cout << "Nome: " << vet[i].nome << endl;
+        cout << "Geração: " << vet[i].geracao << endl;
+        cout << "Tipo: " << vet[i].tipo << endl;
+        cout << "Valor: " << vet[i].valor << endl << endl;
+    }
+}
+
+void mostrarVetor(Colecao vet[], int n) {
+    for(int i=0; i<n; i++) {
+        cout << "Nome: " << vet[i].nome << endl;
+        cout << "quantia de cartas" << vet[i].quantidadePokemons<< endl;
+        cout << "data de Lançamento: " << vet[i].dataLancamento << endl;
+    }
+}
+void salvar(CP vet[], int n){
+    fstream meuArquivo;
+
+    meuArquivo.open("pokemons.bin", ios::out | ios::binary);
+
+    if(meuArquivo.is_open()) {
+        meuArquivo.write((char *) vet, sizeof(CP) * n);
+        meuArquivo.close();
+        cout << "Informacoes salvas com sucesso!!\n";
+    }
+    else {
+        cout << "Falha ao gravar informacoes.\n";
+    }
+}
+
+void salvar(Colecao vet[], int n){
+    fstream meuArquivo;
+
+    meuArquivo.open("colecao.bin", ios::out | ios::binary);
+
+    if(meuArquivo.is_open()) {
+        meuArquivo.write((char *) vet, sizeof(Colecao) * n);
+        meuArquivo.close();
+        cout << "Informacoes salvas com sucesso!!\n";
+    }
+    else {
+        cout << "Falha ao gravar informacoes.\n";
+    }
+}
+
+void carregar(CP vet[], int n) {
+    fstream meuArquivo;
+    meuArquivo.open("pokemons.bin", ios::in | ios::binary);
+
+    if(meuArquivo.is_open()) {
+        meuArquivo.read(reinterpret_cast<char*>(vet), sizeof(CP) * n);
+        meuArquivo.close();
+        cout << "Informacoes carregadas com sucesso!!\n";
+    } else {
+        cout << "Falha ao carregar informacoes.\n";
+    }
+}
+void carregar(Colecao vet[], int n) {
+    fstream meuArquivo;
+    meuArquivo.open("colecao.bin", ios::in | ios::binary);
+
+    if(meuArquivo.is_open()) {
+        meuArquivo.read(reinterpret_cast<char*>(vet), sizeof(Colecao) * n);
+        meuArquivo.close();
+        cout << "Informacoes carregadas com sucesso!!\n";
+    } else {
+        cout << "Falha ao carregar informacoes.\n";
+    }
+}
+
+
+void mostrarMenu() {
+    cout << "MENU\n\n";
+    cout << "0 - para preencher valores das Cartas Pokemon.\n";
+    cout << "1 - para preencher Coleções.\n";
+    cout << "2 - para mostrar Cartas de Pokemons.\n";
+    cout << "3 - para salvar informacoes em um arquivo.\n";
+    cout << "4 - para carregar informacoes do arquivo.\n";
+    cout << "5 - para visualizar as coleções ";
+    cout << "6 - sair.\n";
+    cout << "Digite sua opcao: ";
+}
+
+int main() {
+    int opcao;
+    CP listaCP[MAX];
+    Colecao listaColecao[MAX];
+
+    while(true) {
+        mostrarMenu();
+        cin >> opcao;
+
+        if(opcao == 6)
+            break;
+
+        switch(opcao) {
+            case 0:
+                preencherVetor(listaCP);
+                break;
+            case 1:
+                preencherVetor(listaColecao);
+                break;
+            case 2:
+                mostrarVetor(listaCP, MAX);
+                break;
+            case 3:
+                salvar(listaCP, MAX);
+                break;
+            case 4:
+                carregar(listaCP, MAX);
+                break;
+            case 5:
+                mostrarVetor(listaColecao, MAX);
+                break;
+            default:
+                cout << "Opcao invalida. Escolha novamente.\n\n";
+                break;
+        }
+    }
+
+
+    return 0;
+}
+
+
+
